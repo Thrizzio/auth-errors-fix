@@ -1,5 +1,6 @@
 
 import { createContext, useContext, useState, useEffect } from 'react';
+import { jwtDecode } from "jwt-decode";
 
 const AuthContext = createContext();
 
@@ -16,7 +17,14 @@ export const AuthProvider = ({ children }) => {
 
   const login = (data) => {
     localStorage.setItem('token', data.token);
-    localStorage.setItem('role', data.user.role); // BROKEN PART 3: Storing role in localStorage
+    // localStorage.setItem('role', data.user.role); // BROKEN PART 3: Storing role in localStorage
+
+    const decoded = jwtDecode(token);
+
+    setUser(decoded);
+    setRole(decoded.role);
+
+
     setToken(data.token);
     setRole(data.user.role);
     setUser(data.user);
